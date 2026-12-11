@@ -21,7 +21,7 @@ public class ShopController {
     }
 
     @PostMapping
-    public ResponseEntity<Map<String, Integer>> create(@RequestBody com.anivo4.dto.ShopRequest request) {
+    public ResponseEntity<Map<String, Integer>> create(@RequestBody ShopRequest request) {
         int id = service.save(request.name(), request.revenue());
         return ResponseEntity.status(HttpStatus.CREATED).body(Map.of("id", id));
     }
